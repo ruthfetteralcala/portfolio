@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ruth Fetter Alcala — UI/UX & Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;
+  --off:#f7f6f3;
+  --ink:#1a1a18;
+  --ink2:#5a5a56;
+  --ink3:#9a9a96;
+  --rule:rgba(0,0,0,0.1);
+  --rule2:rgba(0,0,0,0.06);
+  --accent:#1a1a18;
+  --green:#2d6a4f;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--white);
+  color:var(--ink);
+  font-family:'DM Sans',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 2rem}
+
+/* NAV */
+nav{
+  padding:2rem 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--rule);
+}
+.nav-name{font-size:14px;font-weight:500;letter-spacing:-0.01em}
+.lang-toggle{display:flex;gap:0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.lang-btn{
+  background:none;border:none;color:var(--ink3);
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.06em;padding:5px 14px;cursor:pointer;
+  transition:all 0.15s;
+}
+.lang-btn.active{background:var(--ink);color:var(--white)}
+
+/* HERO */
+.hero{padding:5rem 0 4rem;border-bottom:1px solid var(--rule)}
+.hero-label{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.12em;color:var(--ink3);
+  text-transform:uppercase;margin-bottom:2rem;
+}
+.hero h1{
+  font-size:clamp(2.8rem,6vw,4.5rem);
+  font-weight:300;letter-spacing:-0.04em;
+  line-height:1;margin-bottom:2.5rem;
+  color:var(--ink);
+}
+.hero h1 em{font-style:italic;color:var(--ink2)}
+.hero-desc{
+  font-size:18px;font-weight:300;
+  line-height:1.7;color:var(--ink2);
+  max-width:560px;margin-bottom:2.5rem;
+}
+.hero-desc strong{font-weight:500;color:var(--ink)}
+.hero-row{
+  display:flex;flex-direction:column;gap:1.5rem;
+}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.07em;text-transform:uppercase;
+  border:1px solid var(--rule);color:var(--ink2);
+  padding:4px 12px;border-radius:2px;
+}
+.hero-links{display:flex;gap:10px;flex-wrap:wrap}
+.btn-solid{
+  font-size:13px;font-weight:500;
+  background:var(--ink);color:var(--white);
+  padding:10px 22px;border-radius:3px;
+  border:none;cursor:pointer;transition:opacity 0.15s;
+  display:inline-flex;align-items:center;gap:6px;
+  text-decoration:none;
+}
+.btn-solid:hover{opacity:0.8}
+.btn-outline{
+  font-size:13px;font-weight:400;
+  background:none;color:var(--ink2);
+  padding:10px 18px;border-radius:3px;
+  border:1px solid var(--rule);cursor:pointer;
+  transition:all 0.15s;
+  display:inline-flex;align-items:center;gap:6px;
+  text-decoration:none;
+}
+.btn-outline:hover{border-color:var(--ink3);color:var(--ink)}
+
+/* SECTION */
+.section{padding:4rem 0}
+.section+.section{border-top:1px solid var(--rule)}
+.section-head{
+  display:flex;align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:2.5rem;
+}
+.section-title{
+  font-size:11px;font-family:'DM Mono',monospace;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);
+}
+.section-count{
+  font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3);
+}
+
+/* STATS */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--rule);border-radius:4px;overflow:hidden;
+}
+.stat{
+  padding:1.5rem 1rem;text-align:center;
+  border-right:1px solid var(--rule);
+}
+.stat:last-child{border-right:none}
+.stat-n{
+  display:block;font-size:2.2rem;font-weight:300;
+  letter-spacing:-0.04em;color:var(--ink);margin-bottom:4px;
+}
+.stat-l{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);
+}
+
+/* TOOLS */
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+  gap:1px;background:var(--rule2);
+  border:1px solid var(--rule);border-radius:4px;overflow:hidden;
+}
+.tool{
+  background:var(--white);padding:1rem 0.75rem;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.tool-abbr{
+  font-family:'DM Mono',monospace;font-size:11px;
+  font-weight:400;color:var(--ink);letter-spacing:0.04em;
+}
+.tool-name{
+  font-size:12px;color:var(--ink2);text-align:center;line-height:1.3;
+}
+.tool-cat{
+  font-family:'DM Mono',monospace;font-size:9px;
+  color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;
+}
+
+/* PROJECTS */
+.project-list{
+  border:1px solid var(--rule);border-radius:4px;overflow:hidden;
+}
+.project{
+  border-top:1px solid var(--rule);cursor:pointer;
+}
+.project:first-child{border-top:none}
+.project.open{background:var(--off)}
+.project-header{
+  padding:1.5rem 1.75rem;
+  display:flex;align-items:flex-start;
+  justify-content:space-between;gap:1rem;
+}
+.proj-co{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:0.4rem;
+}
+.proj-title{font-size:17px;font-weight:400;letter-spacing:-0.02em;margin-bottom:0.6rem}
+.proj-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.06em;text-transform:uppercase;
+  border:1px solid var(--rule);color:var(--ink3);
+  padding:3px 9px;border-radius:2px;
+}
+.proj-year{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3)}
+.expand{
+  font-family:'DM Mono',monospace;font-size:18px;
+  color:var(--ink3);flex-shrink:0;margin-top:2px;
+  transition:transform 0.25s;line-height:1;
+  background:none;border:none;cursor:pointer;
+}
+.project.open .expand{transform:rotate(45deg);color:var(--ink)}
+
+.project-body{
+  display:none;
+  margin:0 1.75rem;
+  padding:1.5rem 0 1.75rem;
+  border-top:1px solid var(--rule);
+}
+.project.open .project-body{display:block}
+.body-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.body-block label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--ink3);display:block;margin-bottom:6px;
+}
+.body-block p{font-size:14px;line-height:1.65;color:var(--ink2);font-weight:300}
+.impact-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.25rem}
+.pill{
+  font-size:12px;font-weight:400;
+  background:var(--ink);color:var(--white);
+  padding:4px 12px;border-radius:2px;
+}
+.fig-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.25rem}
+.fig-link{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.05em;color:var(--ink2);
+  border:1px solid var(--rule);padding:5px 13px;
+  border-radius:3px;text-decoration:none;
+  transition:all 0.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.fig-link:hover{border-color:var(--ink2);color:var(--ink)}
+.fig-icon{width:12px;height:12px;flex-shrink:0}
+
+/* ABOUT */
+.about-cols{display:grid;grid-template-columns:3fr 2fr;gap:3rem}
+.about-text{font-size:15px;font-weight:300;line-height:1.8;color:var(--ink2)}
+.about-text p+p{margin-top:1rem}
+.about-text strong{font-weight:500;color:var(--ink)}
+.about-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.about-list li{
+  font-size:13px;font-weight:300;color:var(--ink2);
+  padding-left:1rem;position:relative;
+}
+.about-list li::before{
+  content:'—';position:absolute;left:0;
+  color:var(--ink3);font-family:'DM Mono',monospace;
+}
+
+/* CONTACT */
+.contact-box{
+  border:1px solid var(--rule);border-radius:4px;
+  padding:2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;
+}
+.contact-box h2{font-size:22px;font-weight:300;letter-spacing:-0.03em;margin-bottom:6px}
+.contact-box p{font-size:14px;color:var(--ink2);font-weight:300}
+.contact-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--rule);
+  padding:2rem 0;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-t{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;color:var(--ink3)}
+
+/* ANIM */
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0;animation:up 0.5s ease forwards}
+.d1{animation-delay:0.05s}.d2{animation-delay:0.12s}
+.d3{animation-delay:0.2s}.d4{animation-delay:0.28s}.d5{animation-delay:0.36s}
+
+@media(max-width:640px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--rule)}
+  .body-cols{grid-template-columns:1fr}
+  .about-cols{grid-template-columns:1fr}
+  .project-header{padding:1.25rem}
+  .project-body{margin:0 1.25rem}
+  .hero h1{font-size:2.5rem}
+  .contact-box{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <span class="nav-name">Ruth Fetter Alcala</span>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-label anim d1" id="hero-label">UI/UX & Product Design</p>
+    <h1 class="anim d2" id="hero-h1">Ruth Fetter<br><em>Alcala.</em></h1>
+    <p class="hero-desc anim d3" id="hero-desc">I design products that <strong>solve real business problems</strong> — combining strategy, systems thinking, and user research to ship work that moves metrics and scales teams.</p>
+    <div class="hero-row anim d4">
+      <div class="hero-chips" id="hero-chips"></div>
+      <div class="hero-links">
+        <a href="mailto:rfetteracala@gmail.com" onclick="window.location.href='mailto:rfetteracala@gmail.com';return false;" class="btn-solid" id="cta-main">Get in touch ↗</a>
+        <a href="https://www.linkedin.com/in/ruthfetteralcala/" target="_blank" rel="noopener" class="btn-outline" id="cta-li">LinkedIn</a>
+        <a href="https://www.figma.com/design/gRxs2cV3Y98WV3fmxDMdHb" target="_blank" rel="noopener" class="btn-outline" id="cta-fig">Figma ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-title" id="sl-stats">At a glance</span>
+      <span class="section-count">00</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-n">+7</span><span class="stat-l" id="st1">Years exp.</span></div>
+      <div class="stat"><span class="stat-n">+5</span><span class="stat-l" id="st2">Tech companies</span></div>
+      <div class="stat"><span class="stat-n">+15</span><span class="stat-l" id="st3">Designing products</span></div>
+      <div class="stat"><span class="stat-n">+1K</span><span class="stat-l" id="st4">Users interviewed</span></div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-title" id="sl-tools">Tools</span>
+      <span class="section-count">01</span>
+    </div>
+    <div class="tools-grid" id="tools-grid"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-title" id="sl-proj">Selected work</span>
+      <span class="section-count">02</span>
+    </div>
+    <div class="project-list" id="project-list"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-title" id="sl-about">About</span>
+      <span class="section-count">03</span>
+    </div>
+    <div class="about-cols">
+      <div class="about-text" id="about-text"></div>
+      <ul class="about-list" id="about-list"></ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-title" id="sl-contact">Contact</span>
+      <span class="section-count">04</span>
+    </div>
+    <div class="contact-box">
+      <div>
+        <h2 id="contact-h">Open to new roles</h2>
+        <p id="contact-p">Senior IC and lead positions at product-driven companies. Remote or Buenos Aires.</p>
+      </div>
+      <div class="contact-btns">
+        <a href="mailto:rfetteracala@gmail.com" onclick="window.location.href='mailto:rfetteracala@gmail.com';return false;" class="btn-solid" id="contact-cta">Say hello ↗</a>
+        <a href="https://wa.me/5491155720969" target="_blank" rel="noopener" class="btn-outline" id="cta-wa">WhatsApp ↗</a>
+        <a href="https://www.linkedin.com/in/ruthfetteralcala/" target="_blank" rel="noopener" class="btn-outline">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-t" id="foot-copy">© 2025 Ruth Fetter Alcala</span>
+    <span class="footer-t" id="foot-tag">Designed with intention.</span>
+  </footer>
+
+</div>
+
+<script>
+const FIGMA = "https://www.figma.com/design/gRxs2cV3Y98WV3fmxDMdHb/%F0%9F%92%BC-%7C--Ruth-Fetter-Alcala?node-id=";
+
+const TOOLS = [
+  {abbr:"Fig",name:"Figma",cat:"Design"},
+  {abbr:"FJ",name:"FigJam",cat:"Whiteboard"},
+  {abbr:"Mi",name:"Miro",cat:"Whiteboard"},
+  {abbr:"No",name:"Notion",cat:"Docs"},
+  {abbr:"Ji",name:"Jira",cat:"PM"},
+  {abbr:"Li",name:"Linear",cat:"PM"},
+  {abbr:"Mz",name:"Maze",cat:"Research"},
+  {abbr:"Hj",name:"Hotjar",cat:"Analytics"},
+  {abbr:"Am",name:"Amplitude",cat:"Analytics"},
+  {abbr:"Lo",name:"Loom",cat:"Async"},
+  {abbr:"Cl",name:"Claude",cat:"AI"},
+  {abbr:"GP",name:"ChatGPT",cat:"AI"},
+  {abbr:"Mk",name:"Make",cat:"Automation"},
+  {abbr:"UT",name:"UserTesting",cat:"Research"},
+  {abbr:"Zp",name:"Zeplin",cat:"Handoff"},
+  {abbr:"Lv",name:"Lovable",cat:"AI Build"},
+  {abbr:"Fa",name:"Fathom",cat:"Analytics"},
+  {abbr:"Gh",name:"GitHub",cat:"Dev"},
+];
+
+const FIGMA_SVG = `<svg class="fig-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.33 2H8v4H5.33A2 2 0 115.33 2z" fill="#F24E1E"/><path d="M8 2h2.67a2 2 0 010 4H8V2z" fill="#FF7262"/><path d="M8 8h2.67a2 2 0 010 4H8V8z" fill="#1ABCFE"/><path d="M5.33 8H8v4H5.33a2 2 0 110-4z" fill="#0ACF83"/><circle cx="10.67" cy="12" r="2" fill="#A259FF"/></svg>`;
+
+const DATA = {
+  en: {
+    heroLabel: "UI/UX & Product Design",
+    heroH1: "Ruth Fetter<br><em>Alcala.</em>",
+    heroDesc: 'I design products that <strong>solve real business problems</strong> — combining strategy, systems thinking, and user research to ship work that moves metrics and scales teams.',
+    chips: ["Product Strategy","UX Leadership","People Management","Product Discovery","User Research","Design Systems","AI Products","Data-Informed Design","0→1 Products","B2B SaaS","Proptech","Fintech","HR Tech"],
+    ctaMain:"Get in touch ↗", ctaLi:"LinkedIn", ctaFig:"Figma ↗",
+    slStats:"At a glance", slTools:"Tools", slProj:"Selected work", slAbout:"About", slContact:"Contact",
+    st1:"Years exp.", st2:"Tech companies", st3:"Designing products", st4:"Users interviewed",
+    aboutText:`<p>I'm a <strong>UI/UX & Product Designer</strong> based in Buenos Aires, with +7 years across startups and scale-ups in proptech, fintech, and HR tech.</p>
+<p>My work starts with <strong>business context</strong> — understanding what a product needs to achieve before touching a screen. I collaborate closely with product, engineering, and stakeholders to make sure design decisions are grounded in real constraints and data.</p>
+<p>I've built design systems from scratch, run discovery processes, led usability testing, and shipped 0→1 products — always with a strong opinion about craft and quality.</p>`,
+    aboutList:["End-to-end ownership, from discovery to delivery","Cross-functional with product, engineering & growth","Systems thinking: I build for scale, not just the moment","Comfortable with ambiguity and defining from 0","Data-informed: qualitative insight + quantitative signals"],
+    contactH:"Open to new roles",
+    contactP:"Senior IC and lead positions at product-driven companies. Remote or Buenos Aires.",
+    contactCta:"Say hello ↗",
+    footTag:"Designed with intention.",
+    roleLabel:"Role", challengeLabel:"Challenge", didLabel:"What I did", impactLabel:"Impact",
+    projects:[
+      {
+        co:"Pulppo Partnerships", title:"Connecting Product Design with commercial strategy",
+        tags:["Product Strategy","Customer Discovery","Sales Enablement","B2B","PropTech"],year:"2024–2026",
+        role:"Lead Product Designer (cross-functional collaboration)",
+        did:"Collaborated with Partnerships and Commercial teams to identify behavioral patterns, needs, and pain points across different client profiles. Participated in lead and segment analysis to understand what problems they were trying to solve and how the product could address each one. Transformed product knowledge into consultative sales tools, helping commercial teams focus conversations on outcomes rather than features. Designed narratives, demos, and tailored walkthroughs for different client profiles to facilitate understanding of the platform's value. Created continuous feedback loops between potential clients, commercial teams, and product — incorporating learnings into the roadmap and design strategy. Acted as a bridge between Product, Commercial, and Partnerships to align business opportunities with real user needs.",
+        challenge:"Reduce the gap between how the product was designed and how it was presented to potential clients. It was necessary to better understand the specific needs of each segment, translate features into business value, and accelerate adoption and conversion processes.",
+        impact:["Better understanding of customer segments and their purchase motivations","Greater alignment between value proposition, product, and commercial messaging","Accelerated adoption and conversion during the early funnel stages","Product opportunities identified from conversations with potential clients","Strengthened collaboration between Design, Product, Partnerships, and Commercial"],
+        links:[{label:"Pulppo Broker",node:"836-4773"}]
+      },
+      {
+        co:"Pulppo", title:"Technology platform for real estate management and commercialization",
+        tags:["Product Design","Design Systems","B2B & B2C","PropTech"],year:"2022–2026",
+        role:"Lead Product Designer",
+        did:"Led design strategy and product experience evolution for nearly four years. Designed and launched a centralized Design System from scratch, adopted by three multidisciplinary squads. Redesigned critical search, exploration, and lead generation flows for B2C users. Collaborated closely with Product Managers, Engineering Leads, and stakeholders to define roadmap, priorities, and OKRs. Implemented discovery, validation, and testing processes to reduce uncertainty before development. Standardized interaction patterns, accessibility guidelines, and reusable components across all ecosystem platforms. Mentored designers, promoting UX/UI best practices and cross-functional collaboration.",
+        challenge:"Unify the product experience across multiple platforms serving brokers, agents, and end clients, while optimizing search, acquisition, and lead generation funnels. The main challenge was scaling the product while maintaining consistency, delivery speed, and alignment between Design, Product, and Engineering.",
+        impact:["+38% search-to-lead conversion","−60% handoff time between Design & Engineering","Design System adopted by 3 product squads","Unified experience across B2B & B2C platforms","Significant reduction in visual inconsistencies and design debt","Greater delivery speed and product scalability"],
+        links:[{label:"Pulppo Broker",node:"836-4773"}]
+      },
+      {
+        co:"Mi.Pulppo", title:"Collaborative portal for property search and purchase",
+        tags:["Product Design","B2C","PropTech","Customer Experience"],year:"2023",
+        role:"Lead Product Designer",
+        did:"Designed a client-facing platform that works as a personal real estate search space. Transformed the advisor role into a real estate personal shopper experience, enabling collaborative search between both parties. Designed flows for exploring properties, scheduling visits, managing favorites, submitting offers, and refining search criteria in real time. Led the full discovery, definition, design, and validation process alongside Product and Commercial stakeholders. Incorporated activity tracking and contextual communication mechanisms to strengthen the client-advisor relationship throughout the funnel.",
+        challenge:"Create a digital experience that centralized the entire client-advisor relationship, increasing retention, engagement, and conversion to visits and offers — without losing the human touch that characterizes the real estate process.",
+        impact:["+20% in sales attributable to greater retention and opportunity follow-up","Significant increase in scheduled visits","Greater client loyalty throughout the search process","All buyer activity centralized in a single platform","Collaborative experience that strengthened client-advisor relationships"],
+        links:[{label:"Mi.Pulppo",node:"801-65"}]
+      },
+      {
+        co:"Neta.mx", title:"Social ecommerce for emerging markets",
+        tags:["Product Design","E-commerce","Growth","Logistics","Design Systems"],year:"2020–2021",
+        role:"Product Designer",
+        did:"Designed and evolved the full ecommerce experience, from product discovery to purchase completion. Led the creation of the company's first Design System, establishing components, patterns, and guidelines adopted by 8 product squads. Designed growth and acquisition experiences incorporating gamification, referral programs, and incentives to increase user acquisition and retention. Collaborated with Growth, Operations, and Logistics teams to optimize critical business processes. Designed internal tools for operational support, including flows for picking, packaging, dispatch, and distribution. Participated in defining processes and experiences that reduced friction for both end users and internal teams.",
+        challenge:"Build a simple, accessible shopping experience for users with low tech adoption, while scaling a complex operational ecosystem involving acquisition, purchase, order preparation, distribution, and internal management — all without a design system or unified guidelines across teams.",
+        impact:["Design System adopted by 8 multidisciplinary squads","Experience optimized for users with low digital literacy","Gamification and referral strategies implemented to drive acquisition and engagement","Key operational processes improved in logistics and fulfillment","Greater visual consistency and reduced duplicated effort across teams","Contribution to scalability of an operation integrating ecommerce, logistics, and internal tools"],
+        links:[{label:"Neta — Ecommerce",node:"103-1781"},{label:"Neta — Logistics",node:"134-32304"}]
+      },
+      {
+        co:"Steplix", title:"Product Design consultancy for fintech, media, insurance and ecommerce",
+        tags:["Consulting","Product Design","Fintech","Multi-domain","B2B"],year:"2021–2022",
+        role:"Design Lead",
+        did:"Led the design discipline across multiple strategic projects for corporate clients. Designed and launched Finket from scratch — a fintech developed with Banco Columbia — participating in product definition, user experience, and launch strategy. Designed experiences for payments, transfers, and financial transactions, balancing ease of use with regulatory and business requirements. Defined Product Discovery, research, and validation processes that became the foundation for new commercial projects. Facilitated workshops and alignment dynamics between business, product, and technology to accelerate decisions and reduce uncertainty. Introduced design methodologies and practices in teams with varying levels of digital maturity. — Key projects: Finket (fintech with Banco Columbia, full experience from onboarding to transactions) · C5N (digital experience & content architecture for SEO) · SURA (UX improvements to simplify user journeys) · POW (ecommerce commercial management platform).",
+        challenge:"Design high-impact solutions in completely different business contexts, quickly adapting to new industries, stakeholders, and strategic objectives. Beyond leading the design practice, it was necessary to build discovery processes, generate team alignment, and accelerate decision-making under tight deadlines.",
+        impact:["Successful launch of Finket, a fintech developed with Banco Columbia","Participation in products with thousands of active users","Product Discovery processes reused across new commercial projects","Strategic workshops led across multidisciplinary teams","User-centered design practices introduced in multiple organizations","Demonstrated ability to rapidly adapt across different business domains"],
+        links:[{label:"Steplix — Finket",node:"103-1773"},{label:"Steplix — C5N",node:"103-1776"},{label:"Steplix — POW",node:"103-1778"}]
+      },
+      {
+        co:"Quantum Talent", title:"Predictive recruitment platform powered by AI",
+        tags:["HR Tech","B2B SaaS","Artificial Intelligence","Research"],year:"2019–2020",
+        role:"UX Designer",
+        did:"Led the redesign of the platform's core experience for recruiters and candidates. Simplified critical onboarding, evaluation, and candidate management flows, reducing friction throughout the recruitment process. Conducted user research, interviews, behavioral analysis, and usability testing to identify improvement opportunities. Collaborated closely with Product, Data Science, and Engineering to translate complex predictive models into understandable, actionable experiences. Designed experiences that increased completion of ML-based assessments, improving data quality for the algorithms. Adapted the product to the US market, aligning experience, language, and expectations of enterprise users. Business outcome: by increasing evaluation completion rates and profile quality, recruitment teams made better hiring decisions — improving early retention and reducing costs associated with high employee turnover.",
+        challenge:"The product presented high complexity for both recruiters and candidates. Many users abandoned critical processes before completing them, affecting the quality of data used by the predictive models and limiting companies' ability to make better hiring decisions. The product also needed to evolve to meet US market standards.",
+        impact:["Significant increase in candidate evaluation completion","Estimated +40% usability improvement on critical product flows","Reduced operational complexity for recruiters during selection","Greater adoption of predictive tools by enterprise clients","Contribution to more precise hiring processes oriented toward employee retention","Participation in the evolution of an AI platform later acquired by Wonolo"],
+        links:[{label:"Quantum — Hiring",node:"103-1780"},{label:"Quantum — Dashboard",node:"144-19764"},{label:"Quantum — Profiles",node:"136-15908"}]
+      }
+    ]
+  },
+  es: {
+    heroLabel: "UI/UX & Product Design",
+    heroH1: "Ruth Fetter<br><em>Alcala.</em>",
+    heroDesc: 'Diseño productos que <strong>resuelven problemas de negocio reales</strong> — combinando estrategia, pensamiento sistémico e investigación de usuarios para generar impacto medible.',
+    chips: ["Estrategia de Producto","UX Leadership","People Management","Product Discovery","User Research","Design Systems","AI Products","Data-Informed Design","Productos 0→1","B2B SaaS","Proptech","Fintech","HR Tech"],
+    ctaMain:"Contactar ↗", ctaLi:"LinkedIn", ctaFig:"Figma ↗",
+    slStats:"Resumen", slTools:"Herramientas", slProj:"Proyectos destacados", slAbout:"Sobre mí", slContact:"Contacto",
+    st1:"Años de experiencia", st2:"Empresas de tech", st3:"Diseñando productos", st4:"Usuarios entrevistados",
+    aboutText:`<p>Soy <strong>UI/UX & Product Designer</strong> basada en Buenos Aires, con +7 años en startups y scale-ups de proptech, fintech y HR tech.</p>
+<p>Mi trabajo empieza por el <strong>contexto de negocio</strong> — entendiendo qué necesita lograr un producto antes de tocar una pantalla. Trabajo junto a producto, ingeniería y stakeholders para que las decisiones de diseño estén ancladas en restricciones y datos reales.</p>
+<p>Construí design systems desde cero, lideré procesos de discovery, dirigí tests de usabilidad y lancé productos 0→1 — siempre con una opinión fuerte sobre la calidad del trabajo.</p>`,
+    aboutList:["Ownership end-to-end: de discovery a entrega","Colaboración cross-functional con producto, ingeniería y growth","Pensamiento sistémico: diseño para escala, no para el momento","Cómoda con la ambigüedad y definiendo desde 0","Diseño basado en datos: insights cualitativos + señales cuantitativas"],
+    contactH:"Disponible para nuevos desafíos",
+    contactP:"Roles senior IC y de liderazgo en empresas orientadas a producto. Remoto o Buenos Aires.",
+    contactCta:"Escribirme ↗",
+    footTag:"Diseñado con intención.",
+    roleLabel:"Rol", challengeLabel:"Desafío", didLabel:"Qué hice", impactLabel:"Impacto",
+    projects:[
+      {
+        co:"Pulppo Partnerships", title:"Conectando Product Design con estrategia comercial",
+        tags:["Product Strategy","Customer Discovery","Sales Enablement","B2B","PropTech"],year:"2024–2026",
+        role:"Lead Product Designer (colaboración cross-functional)",
+        did:"Colaboré con los equipos de Partnerships y Comercial para identificar patrones de comportamiento, necesidades y puntos de dolor de distintos perfiles de clientes. Participé en el análisis de leads y segmentos para comprender qué problemas intentaban resolver y cómo el producto podía responder a cada uno de ellos. Transformé conocimiento de producto en herramientas de venta consultiva, ayudando a los equipos comerciales a enfocar las conversaciones en resultados y no únicamente en funcionalidades. Diseñé narrativas, demostraciones y recorridos adaptados a distintos perfiles de clientes para facilitar la comprensión del valor de la plataforma. Generé instancias de feedback continuo entre clientes potenciales, equipos comerciales y producto, incorporando aprendizajes al roadmap y a la estrategia de diseño. Actué como puente entre Producto, Comercial y Partnerships para alinear oportunidades de negocio con necesidades reales de los usuarios.",
+        challenge:"Reducir la brecha entre cómo se diseñaba el producto y cómo se presentaba a potenciales clientes. Era necesario entender mejor las necesidades específicas de cada segmento, traducir funcionalidades en valor de negocio y acelerar los procesos de adopción y conversión.",
+        impact:["Mejor comprensión de los distintos segmentos de clientes y sus motivaciones de compra","Mayor alineación entre propuesta de valor, producto y discurso comercial","Aceleración de procesos de adopción y conversión durante las etapas iniciales del funnel","Identificación de oportunidades de producto a partir de conversaciones con clientes potenciales","Fortalecimiento de la colaboración entre Diseño, Producto, Partnerships y Comercial"],
+        links:[{label:"Pulppo Broker",node:"836-4773"}]
+      },
+      {
+        co:"Pulppo", title:"Plataforma tecnológica para gestión y comercialización inmobiliaria",
+        tags:["Product Design","Design Systems","B2B & B2C","PropTech"],year:"2022–2026",
+        role:"Lead Product Designer",
+        did:"Lideré la estrategia de diseño y la evolución de la experiencia de producto durante casi cuatro años. Diseñé y lancé un Design System centralizado desde cero, adoptado por tres squads multidisciplinarios. Rediseñé los flujos críticos de búsqueda, exploración y generación de leads para usuarios B2C. Colaboré estrechamente con Product Managers, Engineering Leads y stakeholders para definir roadmap, prioridades y OKRs. Implementé procesos de discovery, validación y testing para reducir incertidumbre antes del desarrollo. Estandaricé patrones de interacción, accesibilidad y componentes reutilizables en todas las plataformas del ecosistema. Acompañé y mentoreé diseñadores, promoviendo mejores prácticas de UX, UI y colaboración cross-funcional.",
+        challenge:"Unificar la experiencia de producto entre distintas plataformas orientadas a brokers, agentes y clientes finales, mientras se optimizaban los funnels de búsqueda, captación y generación de leads. El principal reto era escalar el producto manteniendo consistencia, velocidad de entrega y alineación entre Diseño, Producto e Ingeniería.",
+        impact:["+38% en la conversión de búsqueda a lead","−60% en los tiempos de handoff entre Diseño e Ingeniería","Design System adoptado por 3 squads de producto","Experiencia unificada para plataformas B2B y B2C","Reducción significativa de inconsistencias visuales y deuda de diseño","Mayor velocidad de entrega y escalabilidad del producto"],
+        links:[{label:"Pulppo Broker",node:"836-4773"}]
+      },
+      {
+        co:"Mi.Pulppo", title:"Portal colaborativo para la búsqueda y compra de propiedades",
+        tags:["Product Design","B2C","PropTech","Customer Experience"],year:"2023",
+        role:"Lead Product Designer",
+        did:"Diseñé una plataforma orientada al cliente final que funciona como un espacio personal de búsqueda inmobiliaria. Transformé el rol del asesor en una experiencia de personal shopper inmobiliario, permitiendo una búsqueda colaborativa entre ambas partes. Diseñé flujos para explorar propiedades, solicitar visitas, gestionar favoritos, realizar ofertas y refinar criterios de búsqueda en tiempo real. Lideré el proceso completo de discovery, definición, diseño y validación junto a stakeholders de Producto y Comercial. Incorporé mecanismos de seguimiento de actividad y comunicación contextual para fortalecer la relación cliente-asesor durante todo el funnel.",
+        challenge:"Crear una experiencia digital que centralizara toda la relación entre cliente y asesor, incrementando la retención, el engagement y la conversión a visitas y ofertas, sin perder el acompañamiento humano que caracteriza al proceso inmobiliario.",
+        impact:["+20% en ventas atribuibles a una mayor retención y seguimiento de oportunidades","Incremento significativo en la cantidad de visitas agendadas","Mayor fidelización de clientes durante el proceso de búsqueda","Centralización de toda la actividad del comprador en una única plataforma","Experiencia colaborativa que fortaleció la relación entre clientes y asesores"],
+        links:[{label:"Mi.Pulppo",node:"801-65"}]
+      },
+      {
+        co:"Neta.mx", title:"Ecommerce social para mercados emergentes",
+        tags:["Product Design","E-commerce","Growth","Logistics","Design Systems"],year:"2020–2021",
+        role:"Product Designer",
+        did:"Diseñé y evoluccioné la experiencia completa del ecommerce, desde el descubrimiento de productos hasta la finalización de la compra. Lideré la creación del primer Design System de la compañía, estableciendo componentes, patrones y lineamientos adoptados por 8 squads de producto. Diseñé experiencias orientadas a crecimiento y adquisición, incorporando mecanismos de gamificación, programas de referidos e incentivos para aumentar la captación y retención de usuarios. Colaboré con equipos de Growth, Operaciones y Logística para optimizar procesos críticos del negocio. Diseñé herramientas internas para soporte operativo, incluyendo flujos relacionados con picking, empaquetado, despacho y distribución. Participé en la definición de procesos y experiencias que redujeron fricciones tanto para usuarios finales como para equipos internos.",
+        challenge:"Construir una experiencia de compra simple y accesible para usuarios poco familiarizados con la tecnología, mientras se escalaba un ecosistema operativo complejo que involucraba captación, compra, preparación de pedidos, distribución y gestión interna. Además, no existía un sistema de diseño ni lineamientos unificados entre equipos.",
+        impact:["Design System adoptado por 8 squads multidisciplinarios","Experiencia optimizada para usuarios con baja alfabetización digital","Implementación de estrategias de gamificación y referidos para impulsar adquisición y engagement","Mejora de procesos operativos clave en logística y fulfillment","Mayor consistencia visual y reducción de esfuerzos duplicados entre equipos","Contribución a la escalabilidad de una operación que integraba ecommerce, logística y herramientas internas"],
+        links:[{label:"Neta — Ecommerce",node:"103-1781"},{label:"Neta — Logística",node:"134-32304"}]
+      },
+      {
+        co:"Steplix", title:"Consultoría de Product Design para fintech, medios, seguros y ecommerce",
+        tags:["Consultoría","Product Design","Fintech","Multi-Dominio","B2B"],year:"2021–2022",
+        role:"Design Lead",
+        did:"Lideré la disciplina de diseño en múltiples proyectos estratégicos para clientes corporativos. Diseñé y lancé desde cero Finket, una fintech desarrollada junto a Banco Columbia, participando en la definición de producto, experiencia de usuario y estrategia de lanzamiento. Diseñé experiencias vinculadas a pagos, transferencias y transacciones financieras, equilibrando simplicidad de uso con requisitos regulatorios y de negocio. Definí procesos de Product Discovery, investigación y validación que se transformaron en la base para nuevos proyectos comerciales. Facilité workshops y dinámicas de alineación entre negocio, producto y tecnología para acelerar decisiones y reducir incertidumbre. Introduje metodologías y prácticas de diseño en equipos con distintos niveles de madurez digital. — Proyectos clave: Finket (fintech con Banco Columbia, experiencia completa de onboarding a transacciones) · C5N (experiencia digital y arquitectura de contenido para SEO) · SURA (mejoras de UX para simplificar recorridos) · POW (plataforma de gestión comercial para ecommerce).",
+        challenge:"Diseñar soluciones de alto impacto en contextos de negocio completamente distintos, adaptándome rápidamente a nuevas industrias, stakeholders y objetivos estratégicos. Además de liderar la práctica de diseño, debía construir procesos de discovery, generar alineación entre equipos y acelerar la toma de decisiones en proyectos con tiempos ajustados.",
+        impact:["Lanzamiento exitoso de Finket, una fintech desarrollada junto a Banco Columbia","Participación en productos con miles de usuarios activos","Procesos de Product Discovery reutilizados en nuevos proyectos comerciales","Workshops estratégicos liderados entre equipos multidisciplinarios","Prácticas de diseño centradas en el usuario incorporadas en múltiples organizaciones","Capacidad demostrada para adaptarse rápidamente a distintos dominios de negocio"],
+        links:[{label:"Steplix — Finket",node:"103-1773"},{label:"Steplix — C5N",node:"103-1776"},{label:"Steplix — POW",node:"103-1778"}]
+      },
+      {
+        co:"Quantum Talent", title:"Plataforma de reclutamiento predictivo impulsada por IA",
+        tags:["HR Tech","B2B SaaS","Artificial Intelligence","Research"],year:"2019–2020",
+        role:"UX Designer",
+        did:"Lideré el rediseño de la experiencia principal de la plataforma para recruiters y candidatos. Simplifiqué flujos críticos de onboarding, evaluación y gestión de candidatos, reduciendo la fricción durante el proceso de reclutamiento. Realicé investigación con usuarios, entrevistas, análisis de comportamiento y pruebas de usabilidad para identificar oportunidades de mejora. Colaboré estrechamente con equipos de Producto, Data Science e Ingeniería para traducir modelos predictivos complejos en experiencias comprensibles y accionables. Diseñé experiencias que aumentaron la finalización de evaluaciones basadas en Machine Learning, mejorando la calidad de los datos utilizados por los algoritmos. Adapté el producto a las necesidades del mercado estadounidense, alineando experiencia, lenguaje y expectativas de usuarios empresariales. Resultado de negocio: al incrementar la finalización de evaluaciones y la calidad de los perfiles analizados, los equipos de reclutamiento podían tomar mejores decisiones de contratación, mejorando la retención temprana y reduciendo costos asociados a reemplazos constantes.",
+        challenge:"La experiencia del producto presentaba altos niveles de complejidad tanto para recruiters como para candidatos. Muchos usuarios abandonaban procesos críticos antes de completarlos, afectando la calidad de los datos utilizados por los modelos predictivos y limitando la capacidad de las empresas para tomar mejores decisiones de contratación. Además, el producto necesitaba evolucionar para responder a las expectativas del mercado estadounidense.",
+        impact:["Incremento significativo en la finalización de evaluaciones de candidatos","Mejora estimada de más del 40% en usabilidad sobre flujos críticos","Reducción de la complejidad operativa para recruiters durante la selección","Mayor adopción de las herramientas predictivas por parte de empresas clientes","Contribución a procesos de contratación más precisos y orientados a permanencia laboral","Participación en la evolución de una plataforma de IA posteriormente adquirida por Wonolo"],
+        links:[{label:"Quantum — Hiring",node:"103-1780"},{label:"Quantum — Dashboard",node:"144-19764"},{label:"Quantum — Profiles",node:"136-15908"}]
+      }
+    ]
+  }
+};
+
+let lang = 'en';
+
+function setLang(l) {
+  lang = l;
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  document.getElementById('btn-es').classList.toggle('active', l==='es');
+  document.documentElement.lang = l;
+  render();
+}
+
+function render() {
+  const d = DATA[lang];
+  document.getElementById('hero-label').textContent = d.heroLabel;
+  document.getElementById('hero-h1').innerHTML = d.heroH1;
+  document.getElementById('hero-desc').innerHTML = d.heroDesc;
+  document.getElementById('hero-chips').innerHTML = d.chips.map(c=>`<span class="chip">${c}</span>`).join('');
+  document.getElementById('cta-main').textContent = d.ctaMain;
+  document.getElementById('cta-li').textContent = d.ctaLi;
+  document.getElementById('cta-fig').textContent = d.ctaFig;
+  document.getElementById('sl-stats').textContent = d.slStats;
+  document.getElementById('sl-tools').textContent = d.slTools;
+  document.getElementById('sl-proj').textContent = d.slProj;
+  document.getElementById('sl-about').textContent = d.slAbout;
+  document.getElementById('sl-contact').textContent = d.slContact;
+  document.getElementById('st1').textContent = d.st1;
+  document.getElementById('st2').textContent = d.st2;
+  document.getElementById('st3').textContent = d.st3;
+  document.getElementById('st4').textContent = d.st4;
+  document.getElementById('about-text').innerHTML = d.aboutText;
+  document.getElementById('about-list').innerHTML = d.aboutList.map(i=>`<li>${i}</li>`).join('');
+  document.getElementById('contact-h').textContent = d.contactH;
+  document.getElementById('contact-p').textContent = d.contactP;
+  document.getElementById('contact-cta').textContent = d.contactCta;
+  document.getElementById('foot-tag').textContent = d.footTag;
+  renderProjects(d);
+}
+
+function renderTools() {
+  document.getElementById('tools-grid').innerHTML = TOOLS.map(t=>`
+    <div class="tool">
+      <span class="tool-abbr">${t.abbr}</span>
+      <span class="tool-name">${t.name}</span>
+      <span class="tool-cat">${t.cat}</span>
+    </div>
+  `).join('');
+}
+
+function renderProjects(d) {
+  document.getElementById('project-list').innerHTML = d.projects.map((p,i)=>`
+    <div class="project" id="pj-${i}">
+      <div class="project-header" onclick="toggle(${i})">
+        <div>
+          <p class="proj-co">${p.co}</p>
+          <p class="proj-title">${p.title}</p>
+          <div class="proj-meta">
+            ${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+            <span class="proj-year">${p.year}</span>
+          </div>
+        </div>
+        <button class="expand" onclick="event.stopPropagation();toggle(${i})" aria-label="Toggle">+</button>
+      </div>
+      <div class="project-body">
+        <div class="body-cols">
+          <div class="body-block"><label>${d.roleLabel}</label><p>${p.role}</p></div>
+          <div class="body-block"><label>${d.challengeLabel}</label><p>${p.challenge}</p></div>
+        </div>
+        <div class="body-block" style="margin-bottom:0"><label>${d.didLabel}</label><p>${p.did}</p></div>
+        <div class="impact-pills">
+          ${p.impact.map(x=>`<span class="pill">${x}</span>`).join('')}
+        </div>
+        <div class="fig-links">
+          ${p.links.map(l=>`<a href="${FIGMA}${encodeURIComponent(l.node)}" target="_blank" rel="noopener" class="fig-link">${FIGMA_SVG}${l.label} ↗</a>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggle(i) {
+  const el = document.getElementById('pj-'+i);
+  const was = el.classList.contains('open');
+  document.querySelectorAll('.project').forEach(p=>p.classList.remove('open'));
+  if(!was) el.classList.add('open');
+}
+
+renderTools();
+render();
+</script>
+</body>
+</html>
